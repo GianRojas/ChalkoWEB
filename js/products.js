@@ -1,33 +1,22 @@
 /**
  * products.js - ChalkoTEX Products Section Logic
- * Handles: Isotope filtering, WOW animations, Lightbox init
+ * Handles: Native Bootstrap grid filtering, WOW animations, Lightbox init
  */
 
 (function() {
   'use strict';
 
   /**
-   * Initialize Isotope filtering for products grid
+   * Initialize native Bootstrap grid filtering for products
    */
   function initProductsFilter() {
     const grid = document.getElementById('productsGrid');
     if (!grid) return;
 
-    // Check if Isotope is available
-    if (typeof Isotope === 'undefined') {
-      console.warn('Isotope not loaded - filters disabled');
-      return;
-    }
-
-    const iso = new Isotope(grid, {
-      itemSelector: '.portfolio-item',
-      layoutMode: 'fitRows',
-      transitionDuration: '0.4s',
-      stagger: 30
-    });
-
     // Filter buttons
     const filterButtons = document.querySelectorAll('.filter-btn');
+    const items = grid.querySelectorAll('.portfolio-item');
+
     filterButtons.forEach(btn => {
       btn.addEventListener('click', function() {
         const filter = this.getAttribute('data-filter');
@@ -40,14 +29,20 @@
         this.classList.add('active');
         this.setAttribute('aria-pressed', 'true');
 
-        // Apply filter
-        iso.arrange({ filter: filter });
+        // Apply filter - simple show/hide with Bootstrap grid
+        items.forEach(item => {
+          if (filter === '*') {
+            item.style.display = '';
+            item.classList.remove('d-none');
+          } else if (item.classList.contains(filter.substring(1))) { // remove leading '.'
+            item.style.display = '';
+            item.classList.remove('d-none');
+          } else {
+            item.style.display = 'none';
+            item.classList.add('d-none');
+          }
+        });
       });
-    });
-
-    // Re-layout on images loaded (for proper masonry)
-    imagesLoaded(grid).on('progress', () => {
-      iso.layout();
     });
   }
 
@@ -199,15 +194,6 @@
     initSmoothScroll();
     initFilterKeyboardNav();
     initProductTracking();
-
-    // Trigger initial Isotope layout after everything loads
-    window.addEventListener('load', () => {
-      const grid = document.getElementById('productsGrid');
-      if (grid && typeof Isotope !== 'undefined') {
-        const iso = Isotope.data(grid);
-        if (iso) iso.layout();
-      }
-    });
   }
 
   init();
