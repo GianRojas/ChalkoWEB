@@ -65,13 +65,13 @@
     </button>
     <div class="collapse navbar-collapse" id="navbarCollapse">
       <div class="navbar-nav ms-auto py-4 py-lg-0">
-        <a href="../../index.html" class="nav-item nav-link">Inicio</a>
+
+        <!-- Dropdown Nosotros -->
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="navbarEmpresa" role="button" data-bs-toggle="dropdown"
-            aria-expanded="false">
-            Empresa
+          <a class="nav-link dropdown-toggle" href="#" id="navbarNosotros" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Nosotros
           </a>
-          <ul class="dropdown-menu" aria-labelledby="navbarEmpresa">
+          <ul class="dropdown-menu" aria-labelledby="navbarNosotros">
             <li><a class="dropdown-item" href="../../index.html#problema">Problema</a></li>
             <li><a class="dropdown-item" href="../../index.html#proposito">Propósito</a></li>
             <li><a class="dropdown-item" href="../../index.html#vision">Visión</a></li>
@@ -79,15 +79,16 @@
             <li><a class="dropdown-item" href="../../index.html#prensa">Prensa</a></li>
           </ul>
         </li>
+
         <a href="/productos/" class="nav-item nav-link">Productos</a>
         <a href="/impacto/" class="nav-item nav-link">Impacto</a>
         <a href="../../index.html#footer" class="nav-item nav-link">Contacto</a>
       </div>
       <div class="h-100 d-lg-inline-flex align-items-center d-none">
         <a class="btn btn-square rounded-circle bg-light secondary me-2"
-          href="https://www.linkedin.com/company/chalkotex/"><i class="fab fa-linkedin-in"></i></a>
-        <a class="btn btn-square rounded-circle bg-light secondary me-0" href="https://www.instagram.com/chalkotex/"><i
-            class="fab fa-instagram"></i></a>
+          href="https://wa.me/56979530860?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20ChalkoTEX"><i class="fab fa-whatsapp"></i></a>
+        <a class="btn btn-square rounded-circle bg-light secondary me-2" href="https://www.linkedin.com/company/chalkotex/"><i class="fab fa-linkedin-in"></i></a>
+        <a class="btn btn-square rounded-circle bg-light secondary me-0" href="https://www.instagram.com/chalkotex/"><i class="fab fa-instagram"></i></a>
       </div>
     </div>
   </nav>
@@ -99,50 +100,55 @@
     <div class="container">
       <div class="row g-5">
         <!-- Product Images Gallery -->
-        <div class="col-lg-6">
+                <div class="col-lg-6">
           <div class="product-gallery">
-                                    <!-- Main Image -->
+            <!-- Main Image -->
             <div class="main-product-image mb-3">
-              <a href="../../img/catalogo/4. ESTUCHE DE LENTES/IMG_8327.jpg" data-lightbox="estuche-lentes-negro-gallery"
-                data-title="Estuche de Lentes KALA Negro">
-                <img src="../../img/catalogo/4. ESTUCHE DE LENTES/IMG_8327.jpg" alt="Estuche de Lentes KALA Negro"
-                  class="img-fluid rounded w-100" />
-              </a>
+              <img id="main-product-img" src="../../img/catalogo/4. ESTUCHE DE LENTES/IMG_8327.jpg" alt="Producto principal"
+                   class="img-fluid rounded w-100" style="aspect-ratio: 4/5; object-fit: cover;" />
             </div>
-            <!-- Thumbnails Carousel -->
-            <div class="owl-carousel owl-theme" id="estuche-lentes-negro-gallery-thumbs" data-items="6" data-nav="true"
-              data-dots="true" data-loop="true" data-autoplay="true">
-              <div class="item">
-                <a href="../../img/catalogo/4. ESTUCHE DE LENTES/IMG_8327.jpg" data-lightbox="estuche-lentes-negro-gallery"
-                  data-title="Estuche de Lentes KALA Negro">
-                  <img src="../../img/catalogo/4. ESTUCHE DE LENTES/IMG_8327.jpg" alt="Estuche de Lentes KALA Negro - Vista 1"
-                    class="img-fluid rounded w-100" />
-                </a>
+            <!-- Thumbnails Grid -->
+            <div class="row g-2" id="product-thumbs-grid">
+              <div class="col-6 col-md-4 col-lg-2 mb-2">
+                <img src="../../img/catalogo/4. ESTUCHE DE LENTES/IMG_8327.jpg" alt="Estuche de Lentes - Vista 1"
+                     class="img-fluid rounded w-100 product-thumb"
+                     style="cursor: pointer; aspect-ratio: 1/1; object-fit: cover;"
+                     onclick="document.getElementById('main-product-img').src='../../img/catalogo/4. ESTUCHE DE LENTES/IMG_8327.jpg'" />
               </div>
-              <div class="item">
-                <a href="../../img/catalogo/4. ESTUCHE DE LENTES/IMG_8335.jpg" data-lightbox="estuche-lentes-negro-gallery"
-                  data-title="Estuche de Lentes KALA Negro">
-                  <img src="../../img/catalogo/4. ESTUCHE DE LENTES/IMG_8335.jpg" alt="Estuche de Lentes KALA Negro - Vista 2"
-                    class="img-fluid rounded w-100" />
-                </a>
+              <div class="col-6 col-md-4 col-lg-2 mb-2">
+                <img src="../../img/catalogo/4. ESTUCHE DE LENTES/IMG_8335.jpg" alt="Estuche de Lentes - Vista 2"
+                     class="img-fluid rounded w-100 product-thumb"
+                     style="cursor: pointer; aspect-ratio: 1/1; object-fit: cover;"
+                     onclick="document.getElementById('main-product-img').src='../../img/catalogo/4. ESTUCHE DE LENTES/IMG_8335.jpg'" />
               </div>
-              <div class="item">
-                <a href="../../img/catalogo/4. ESTUCHE DE LENTES/PHOTO-2026-08-17-21-22-16.jpg" data-lightbox="estuche-lentes-negro-gallery"
-                  data-title="Estuche de Lentes KALA Negro">
-                  <img src="../../img/catalogo/4. ESTUCHE DE LENTES/PHOTO-2026-08-17-21-22-16.jpg" alt="Estuche de Lentes KALA Negro - Vista 3"
-                    class="img-fluid rounded w-100" />
-                </a>
+              <div class="col-6 col-md-4 col-lg-2 mb-2">
+                <img src="../../img/catalogo/4. ESTUCHE DE LENTES/PHOTO-2026-08-17-21-22-16.jpg" alt="Estuche de Lentes - Vista 3"
+                     class="img-fluid rounded w-100 product-thumb"
+                     style="cursor: pointer; aspect-ratio: 1/1; object-fit: cover;"
+                     onclick="document.getElementById('main-product-img').src='../../img/catalogo/4. ESTUCHE DE LENTES/PHOTO-2026-08-17-21-22-16.jpg'" />
               </div>
-              <div class="item">
-                <a href="../../img/catalogo/4. ESTUCHE DE LENTES/PHOTO-2026-08-17-21-22-58.jpg" data-lightbox="estuche-lentes-negro-gallery"
-                  data-title="Estuche de Lentes KALA Negro">
-                  <img src="../../img/catalogo/4. ESTUCHE DE LENTES/PHOTO-2026-08-17-21-22-58.jpg" alt="Estuche de Lentes KALA Negro - Vista 4"
-                    class="img-fluid rounded w-100" />
-                </a>
+              <div class="col-6 col-md-4 col-lg-2 mb-2">
+                <img src="../../img/catalogo/4. ESTUCHE DE LENTES/PHOTO-2026-08-17-21-22-58.jpg" alt="Estuche de Lentes - Vista 4"
+                     class="img-fluid rounded w-100 product-thumb"
+                     style="cursor: pointer; aspect-ratio: 1/1; object-fit: cover;"
+                     onclick="document.getElementById('main-product-img').src='../../img/catalogo/4. ESTUCHE DE LENTES/PHOTO-2026-08-17-21-22-58.jpg'" />
+              </div>
+              <div class="col-6 col-md-4 col-lg-2 mb-2">
+                <img src="../../img/catalogo/4. ESTUCHE DE LENTES/IMG_8327.jpg" alt="Estuche de Lentes - Vista 5"
+                     class="img-fluid rounded w-100 product-thumb"
+                     style="cursor: pointer; aspect-ratio: 1/1; object-fit: cover;"
+                     onclick="document.getElementById('main-product-img').src='../../img/catalogo/4. ESTUCHE DE LENTES/IMG_8327.jpg'" />
+              </div>
+              <div class="col-6 col-md-4 col-lg-2 mb-2">
+                <img src="../../img/catalogo/4. ESTUCHE DE LENTES/IMG_8335.jpg" alt="Estuche de Lentes - Vista 6"
+                     class="img-fluid rounded w-100 product-thumb"
+                     style="cursor: pointer; aspect-ratio: 1/1; object-fit: cover;"
+                     onclick="document.getElementById('main-product-img').src='../../img/catalogo/4. ESTUCHE DE LENTES/IMG_8335.jpg'" />
               </div>
             </div>
           </div>
         </div>
+
         <!-- Product Info -->
         <div class="col-lg-6">
           <div class="product-info">
@@ -157,9 +163,8 @@
               <li class="mb-2"><i class="fa fa-check text-primary me-2"></i> Material 100% vegetal y compostable</li>
               <li class="mb-2"><i class="fa fa-check text-primary me-2"></i> Protege lentes de rayones y golpes</li>
               <li class="mb-2"><i class="fa fa-check text-primary me-2"></i> Cierre magnético suave</li>
-              <li class="mb-2"><i class="fa fa-check text-primary me-2"></i> Acabado premium y textura única</li>
+              <li class="mb-2"><i class="fa fa-check text-primary me-2"></i> Textura única</li>
               <li class="mb-2"><i class="fa fa-check text-primary me-2"></i> Certificación de trazabilidad</li>
-            </ul>
 
             <h5 class="mb-3">Especificaciones</h5>
             <table class="table table-borderless mb-4">
@@ -262,14 +267,14 @@
             <i class="fa fa-map-marker-alt me-3"></i>Talca, Región del Maule, Chile
           </p>
           <p class="mb-2">
-            <i class="fa fa-phone-alt me-3"></i><a href="https://wa.me/56942074651?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20ChalkoTEX" class="text-secondary text-decoration-none">+56 9 4207 4651</a>
+            <i class="fa fa-phone-alt me-3"></i><a href="https://wa.me/56979530860?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20ChalkoTEX" class="text-secondary text-decoration-none">+56 9 7953 0860</a>
           </p>
           <p class="mb-2">
             <i class="fa fa-envelope me-3"></i><a href="mailto:contacto@chalkotex.cl" class="text-secondary text-decoration-none">contacto@chalkotex.cl</a>
           </p>
           <div class="d-flex pt-2">
             <a class="btn btn-square rounded-circle bg-light secondary me-2"
-              href="https://wa.me/56942074651?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20ChalkoTEX"><i class="fab fa-whatsapp"></i></a>
+              href="https://wa.me/56979530860?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20ChalkoTEX"><i class="fab fa-whatsapp"></i></a>
             <a class="btn btn-square rounded-circle bg-light secondary me-2"
               href="https://www.linkedin.com/company/chalkotex/"><i class="fab fa-linkedin-in"></i></a>
             <a class="btn btn-square rounded-circle bg-light secondary me-2"
