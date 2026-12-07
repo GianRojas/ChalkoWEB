@@ -30,6 +30,8 @@
   background-color: var(--light);
 }
 
+
+
 /* Product Card */
 .product-card {
   background: white;
@@ -82,7 +84,7 @@
 }
 
 .badge-novedad {
-  background-color: var(--primary);
+  background-color: var(--secondary);
   color: white;
 }
 
@@ -205,4 +207,161 @@
     break-inside: avoid;
     border: 1px solid #ccc;
   }
+}
+
+/* ========================================
+   Product Detail Carousel
+   ======================================== */
+
+.product-gallery {
+  position: relative;
+}
+
+/* Main Carousel */
+.product-gallery .owl-carousel .owl-item {
+  transition: opacity 0.3s ease;
+}
+
+.product-gallery .owl-carousel .owl-item.active {
+  opacity: 1;
+}
+
+.product-gallery .owl-carousel .owl-nav {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.product-gallery .owl-carousel .owl-nav button {
+  pointer-events: auto;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.98) !important;
+  color: var(--dark) !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.product-gallery .owl-carousel .owl-nav button:hover {
+  background: var(--primary) !important;
+  color: white !important;
+  box-shadow: 0 8px 32px rgba(99, 128, 117, 0.5);
+}
+
+.product-gallery .owl-carousel .owl-nav .owl-prev {
+  margin-left: -1.5rem;
+}
+
+.product-gallery .owl-carousel .owl-nav .owl-next {
+  margin-right: -1.5rem;
+}
+
+@media (max-width: 767.98px) {
+  .product-gallery .owl-carousel .owl-nav button {
+    width: 56px;
+    height: 56px;
+    font-size: 1.25rem;
+  }
+  .product-gallery .owl-carousel .owl-nav .owl-prev {
+    margin-left: 0.75rem;
+  }
+  .product-gallery .owl-carousel .owl-nav .owl-next {
+    margin-right: 0.75rem;
+  }
+}
+
+/* Thumbnail Carousel */
+.product-thumbs {
+  max-width: 100%;
+}
+
+.product-thumbs .owl-stage-outer {
+  padding: 0.5rem 0;
+}
+
+.product-thumbs .thumb-item {
+  cursor: pointer;
+  opacity: 0.5;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  padding: 2px;
+  height: 84px;
+}
+
+.product-thumbs .thumb-item:hover {
+  opacity: 0.8;
+}
+
+.product-thumbs .thumb-item.active {
+  opacity: 1;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+.product-thumbs .thumb-item img {
+  border-radius: 6px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-thumbs .owl-nav button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: var(--dark) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  font-size: 0.875rem;
+}
+
+.product-thumbs .owl-nav .owl-prev {
+  left: -16px;
+}
+
+.product-thumbs .owl-nav .owl-next {
+  right: -16px;
+}
+
+@media (max-width: 767.98px) {
+  .product-thumbs .owl-nav .owl-prev {
+    left: -8px;
+  }
+  .product-thumbs .owl-nav .owl-next {
+    right: -8px;
+  }
+}
+
+/* Lightbox image in carousel - NO zoom on hover */
+.product-gallery .owl-carousel a {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+}
+
+.product-gallery .owl-carousel img {
+  border-radius: 12px;
+  transition: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }

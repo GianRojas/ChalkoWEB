@@ -22,7 +22,7 @@ ChalkoWEB/
 │   ├── kala-cartuchera/
 │   │   └── index.html
 │   ├── kala-muestra-pack/
-│   │   └── index.html
+│   │   └── index.htmll
 │   └── kala-lamina-grande/
 │       └── index.html
 ```

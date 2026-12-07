@@ -1,0 +1,11 @@
+﻿"ID Botón";Nombre;"Link Botón";"Fecha Expiración";Monto;"Monto Máximo";"Monto Mínimo";Moneda;Stock;Tipo;"Tipo Monto"
+291950;"BILLETERA NATURAL";https://www.flow.cl/btn.php?token=zdeabf5ae3fd3f17258618dece363c893b42bd18;;18.490;;;CLP;Ilimitado;Pago;Fijo
+291951;"BILLETERA NEGRA";https://www.flow.cl/btn.php?token=u268298d9bb883a32af46ddef55e5ef1f90c9511;;36.990;;;CLP;Ilimitado;Pago;Fijo
+291952;"BILLETERA CAFÉ";https://www.flow.cl/btn.php?token=f1634004c96add04fb156787a756e411df72c69e;;36.990;;;CLP;Ilimitado;Pago;Fijo
+291953;"LLAVERO KALA";https://www.flow.cl/btn.php?token=mda520fe91a707c5450df29934fda21769dc45ec;;3.990;;;CLP;Ilimitado;Pago;Fijo
+291954;"POSAVASOS SET 4u";https://www.flow.cl/btn.php?token=yf3047ad1f5d19fd4ac9bb04be56b80187b93ff8;;12.490;;;CLP;Ilimitado;Pago;Fijo
+291955;"ESTUCHE DE LENTES - NATURAL";https://www.flow.cl/btn.php?token=e59ea9dba3754723a8d24cabffdcdff34ef2e4ee;;16.490;;;CLP;Ilimitado;Pago;Fijo
+291956;"ESTUCHE DE LENTES - CAFÉ";https://www.flow.cl/btn.php?token=q1471222cb9459c503bc48f04dba9a508b1512c0;;29.990;;;CLP;Ilimitado;Pago;Fijo
+291957;"ESTUCHE DE LENTES - NEGRO";https://www.flow.cl/btn.php?token=za4acb363bc86fdc21125b4450684f1c865e8845;;29.990;;;CLP;Ilimitado;Pago;Fijo
+291958;TARJETERO;https://www.flow.cl/btn.php?token=p5bfd96c5c5642303fc1d4ef61c1c6704615b1ba;;8.990;;;CLP;Ilimitado;Pago;Fijo
+291959;"PACKAGING KALA para 2 frascos de condimentos";https://www.flow.cl/btn.php?token=yee7b3b5b62f50f92713fcd34a6a60a5fe079430;;11.490;;;CLP;Ilimitado;Pago;Fijo
