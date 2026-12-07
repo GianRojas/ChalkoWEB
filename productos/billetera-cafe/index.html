@@ -103,12 +103,22 @@
                 <div class="col-lg-6 d-flex">
           <div class="product-gallery w-100 d-flex flex-column h-100">
             <!-- Main Image -->
-            <div class="main-product-image mb-3">
+            <div class="main-product-image mb-3 position-relative" data-images='['../../img/catalogo/1. BILLETERA/PHOTO-2026-08-17-22-59-45.jpg', '../../img/catalogo/1. BILLETERA/IMG_6269.jpg', '../../img/catalogo/1. BILLETERA/IMG_6276.jpg', '../../img/catalogo/1. BILLETERA/IMG_7258.jpg', '../../img/catalogo/1. BILLETERA/IMG_8331.jpg', '../../img/catalogo/1. BILLETERA/IMG_8726.jpg']'>
               <img id="main-product-img" src="../../img/catalogo/1. BILLETERA/PHOTO-2026-08-17-22-59-45.jpg" alt="Producto principal"
                    class="img-fluid rounded w-100 flex-shrink-0" style="aspect-ratio: 4/5; object-fit: cover;" />
+
+            <!-- Carousel Controls -->
+            <button class="carousel-control-prev position-absolute top-50 start-0 translate-middle-y bg-transparent border-0 text-primary fs-2 fw-bold"
+                    onclick="changeMainImage(-1, 'billetera-cafe')" aria-label="Anterior">
+              <i class="fa fa-chevron-left"></i>
+            </button>
+            <button class="carousel-control-next position-absolute top-50 end-0 translate-middle-y bg-transparent border-0 text-primary fs-2 fw-bold"
+                    onclick="changeMainImage(1, 'billetera-cafe')" aria-label="Siguiente">
+              <i class="fa fa-chevron-right"></i>
+            </button>
             </div>
             <!-- Thumbnails Grid -->
-            <div class="row g-2 flex-grow-1" id="product-thumbs-grid" style="min-height: 0;">
+            <div class="row g-2" id="product-thumbs-grid">
               <div class="col-6 col-md-4 col-lg-2 mb-2">
                 <img src="../../img/catalogo/1. BILLETERA/PHOTO-2026-08-17-22-59-45.jpg" alt="Billetera Cafe - Vista 1"
                      class="img-fluid rounded w-100 product-thumb"
@@ -152,7 +162,7 @@
         <!-- Product Info -->
         <div class="col-lg-6 d-flex">
           <div class="product-info w-100 d-flex flex-column h-100">
-            <span class="badge bg-primary mb-3 flex-shrink-0 align-self-start">Accesorios</span>
+            <div class="d-flex flex-wrap gap-2"><span class="badge bg-primary mb-3 flex-shrink-0 align-self-start">Accesorios</span></div>
             <h1 class="display-5 mb-4">Billetera KALA Café</h1>
             <p class="product-price fs-3 fw-bold text-primary mb-4">$36.990</p>
             <p class="lead mb-4">Accesorio elegante y funcional fabricado con biomaterial vegetal compostable KALA.</p>
@@ -366,6 +376,46 @@
 
   <!-- Template Javascript -->
   <script src="../../js/main.js"></script>
+
+<script>
+  // Carousel navigation for product detail pages
+  function changeMainImage(direction, pageId) {
+    const container = document.querySelector('.main-product-image');
+    if (!container) return;
+    
+    const images = JSON.parse(container.dataset.images);
+    const currentSrc = document.getElementById('main-product-img').src;
+    let currentIndex = images.findIndex(img => currentSrc.includes(img.split('/').pop()));
+    
+    if (currentIndex === -1) currentIndex = 0;
+    
+    let newIndex = currentIndex + direction;
+    if (newIndex >= images.length) newIndex = 0;
+    if (newIndex < 0) newIndex = images.length - 1;
+    
+    document.getElementById('main-product-img').src = images[newIndex];
+    
+    // Update active thumbnail
+    document.querySelectorAll('.product-thumb').forEach((thumb, i) => {
+      thumb.classList.toggle('active', i === newIndex);
+    });
+  }
+  
+  // Also update when clicking thumbnails
+  document.querySelectorAll('.product-thumb').forEach((thumb, i) => {
+    thumb.addEventListener('click', function() {
+      document.querySelectorAll('.product-thumb').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  
+  // Set first thumbnail as active on load
+  document.addEventListener('DOMContentLoaded', () => {
+    const firstThumb = document.querySelector('.product-thumb');
+    if (firstThumb) firstThumb.classList.add('active');
+  });
+</script>
+
 </body>
 
 </html>
