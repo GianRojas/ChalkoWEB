@@ -397,3 +397,17 @@
   height: 100%;
   object-fit: cover;
 }
+
+/* Custom outline button - white bg, secondary border, primary hover */
+.btn-outline-chalko {
+  background-color: #fff !important;
+  border: 2px solid var(--secondary) !important;
+  color: var(--secondary) !important;
+}
+.btn-outline-chalko:hover,
+.btn-outline-chalko:focus {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #fff !important;
+}
+
