@@ -103,22 +103,22 @@
                 <div class="col-lg-6 d-flex">
           <div class="product-gallery w-100 d-flex flex-column h-100">
             <!-- Main Image -->
-            <div class="main-product-image mb-3 position-relative" data-images='['../../img/catalogo/5. TARJETERO/IMG_8139.jpg', '../../img/catalogo/5. TARJETERO/IMG_8140.jpg', '../../img/catalogo/5. TARJETERO/IMG_8141.jpg', '../../img/catalogo/5. TARJETERO/IMG_8142.jpg', '../../img/catalogo/5. TARJETERO/IMG_8143.jpg', '../../img/catalogo/5. TARJETERO/IMG_8144.jpg']'>
+            <div class="main-product-image mb-3 position-relative" data-images='["../../img/catalogo/5. TARJETERO/IMG_8139.jpg", "../../img/catalogo/5. TARJETERO/IMG_8140.jpg", "../../img/catalogo/5. TARJETERO/IMG_8141.jpg", "../../img/catalogo/5. TARJETERO/IMG_8142.jpg", "../../img/catalogo/5. TARJETERO/IMG_8143.jpg", "../../img/catalogo/5. TARJETERO/IMG_8144.jpg"]'>
               <img id="main-product-img" src="../../img/catalogo/5. TARJETERO/IMG_8139.jpg" alt="Producto principal"
                    class="img-fluid rounded w-100 flex-shrink-0" style="aspect-ratio: 4/5; object-fit: cover;" />
 
             <!-- Carousel Controls -->
             <button class="carousel-control-prev position-absolute top-50 start-0 translate-middle-y bg-transparent border-0 text-primary fs-2 fw-bold"
-                    onclick="changeMainImage(-1, 'tarjetero')" aria-label="Anterior">
+                    onclick="changeMainImage(-1)" aria-label="Anterior">
               <i class="fa fa-chevron-left"></i>
             </button>
             <button class="carousel-control-next position-absolute top-50 end-0 translate-middle-y bg-transparent border-0 text-primary fs-2 fw-bold"
-                    onclick="changeMainImage(1, 'tarjetero')" aria-label="Siguiente">
+                    onclick="changeMainImage(1)" aria-label="Siguiente">
               <i class="fa fa-chevron-right"></i>
             </button>
             </div>
             <!-- Thumbnails Grid -->
-            <div class="row g-2" id="product-thumbs-grid">
+            <div class="row g-2 d-none d-md-flex" id="product-thumbs-grid">
               <div class="col-6 col-md-4 col-lg-2 mb-2">
                 <img src="../../img/catalogo/5. TARJETERO/IMG_8139.jpg" alt="Tarjetero - Vista 1"
                      class="img-fluid rounded w-100 product-thumb"
@@ -175,7 +175,7 @@
               <li class="mb-2"><i class="fa fa-check text-primary me-2"></i> Acabado natural y Textura única</li>
               <li class="mb-2"><i class="fa fa-check text-primary me-2"></i> Certificación de trazabilidad</li>
 
-            <h5 class="mb-3">Especificaciones</h5>
+                        <h5 class="mb-3">Especificaciones</h5>
             <table class="table table-borderless mb-4">
               <tbody>
                 <tr>
@@ -183,8 +183,12 @@
                   <td>Biomaterial KALA</td>
                 </tr>
                 <tr>
+                  <td class="fw-bold">Peso:</td>
+                  <td>20 gr</td>
+                </tr>
+                <tr>
                   <td class="fw-bold">Dimensiones:</td>
-                  <td>10 x 7 cm (aprox.)</td>
+                  <td>10 x 7 cm</td>
                 </tr>
                 <tr>
                   <td class="fw-bold">Acabado:</td>
@@ -379,13 +383,14 @@
 
 <script>
   // Carousel navigation for product detail pages
-  function changeMainImage(direction, pageId) {
+  function changeMainImage(direction) {
     const container = document.querySelector('.main-product-image');
     if (!container) return;
     
     const images = JSON.parse(container.dataset.images);
     const currentSrc = document.getElementById('main-product-img').src;
-    let currentIndex = images.findIndex(img => currentSrc.includes(img.split('/').pop()));
+    const currentFilename = currentSrc.split('/').pop();
+    let currentIndex = images.findIndex(img => img.split('/').pop() === currentFilename);
     
     if (currentIndex === -1) currentIndex = 0;
     
@@ -402,15 +407,15 @@
   }
   
   // Also update when clicking thumbnails
-  document.querySelectorAll('.product-thumb').forEach((thumb, i) => {
-    thumb.addEventListener('click', function() {
-      document.querySelectorAll('.product-thumb').forEach(t => t.classList.remove('active'));
-      this.classList.add('active');
-    });
-  });
-  
-  // Set first thumbnail as active on load
   document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.product-thumb').forEach((thumb, i) => {
+      thumb.addEventListener('click', function() {
+        document.querySelectorAll('.product-thumb').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+    
+    // Set first thumbnail as active on load
     const firstThumb = document.querySelector('.product-thumb');
     if (firstThumb) firstThumb.classList.add('active');
   });
